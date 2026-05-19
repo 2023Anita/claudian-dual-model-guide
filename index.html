@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claudian 双模型工作台小白互动指南</title>
+    <meta
+      name="description"
+      content="面向小白的 Claudian + Claude Code + Codex 双模型 Obsidian 工作台互动指南。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbf6ea'/%3E%3Ccircle cx='32' cy='31' r='20' fill='%234e7a63'/%3E%3Ccircle cx='25' cy='28' r='4' fill='%23fbf6ea'/%3E%3Ccircle cx='39' cy='28' r='4' fill='%23fbf6ea'/%3E%3Cpath d='M22 38c6 5 14 5 20 0' stroke='%23fbf6ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav class="topbar" aria-label="页面导航">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Claudian 双模型指南</span>
+        </a>
+        <div class="nav-links">
+          <a href="#map">路线</a>
+          <a href="#practice">练习</a>
+          <a href="#screenshots">截图</a>
+          <a href="#codex">交给 Codex</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Obsidian + Claudian + Claude Code + Codex</p>
+          <h1>把一篇复杂配置文档，变成小白能照着走的互动项目</h1>
+          <p class="hero-lead">
+            这个项目把原始教材拆成「先理解、再选择、再操作、最后排错」四层。你可以自己跟着网页做，也可以把仓库交给 Codex，让它陪你逐步检查。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#map">开始学习</a>
+            <a class="button ghost" href="./docs/beginner-guide.md">打开 Markdown 指南</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="./assets/illustrations/concept-01.png" alt="Obsidian 双模型工作台结构手绘图" />
+          <figcaption>核心概念：Obsidian 是工作台，Claudian 是入口，Claude Code 和 Codex 是两条模型通道。</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <section class="section intro-band" aria-labelledby="what-title">
+        <div class="section-inner two-column">
+          <div>
+            <p class="eyebrow">先讲人话</p>
+            <h2 id="what-title">这篇文档到底在讲什么？</h2>
+            <p>
+              它不是单纯教你安装一个插件，而是在教你把 Obsidian 变成本地 AI 工作台：在同一个笔记库里，既能用 Claude Code 做长文理解和资料整理，也能用 Codex 做代码、命令和工程操作。
+            </p>
+          </div>
+          <div class="summary-list" aria-label="核心理解">
+            <div>
+              <strong>Obsidian</strong>
+              <span>你的资料和笔记库。</span>
+            </div>
+            <div>
+              <strong>Claudian</strong>
+              <span>把 AI 聊天和工具入口嵌进 Obsidian。</span>
+            </div>
+            <div>
+              <strong>Claude Code</strong>
+              <span>偏长文、理解、协作。</span>
+            </div>
+            <div>
+              <strong>Codex</strong>
+              <span>偏代码、命令、工程执行。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="map" aria-labelledby="map-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">学习路线</p>
+            <h2 id="map-title">小白只需要按 6 站走</h2>
+            <p>点击每一站，右侧会显示你现在要理解什么、该做什么、怎么验证。</p>
+          </div>
+
+          <div class="route-layout">
+            <div class="route-tabs" role="tablist" aria-label="配置步骤">
+              <button class="route-tab active" type="button" data-step="0">1. 准备环境</button>
+              <button class="route-tab" type="button" data-step="1">2. 安装 Claudian</button>
+              <button class="route-tab" type="button" data-step="2">3. 接入 Claude</button>
+              <button class="route-tab" type="button" data-step="3">4. 可选 provider</button>
+              <button class="route-tab" type="button" data-step="4">5. 接入 Codex</button>
+              <button class="route-tab" type="button" data-step="5">6. 最终验证</button>
+            </div>
+            <article class="route-panel" aria-live="polite">
+              <img id="route-image" src="./assets/illustrations/concept-02.png" alt="" />
+              <div>
+                <p class="step-kicker" id="route-kicker">第 1 站</p>
+                <h3 id="route-title">准备环境</h3>
+                <p id="route-why">先确认电脑能安装命令行工具，也能打开 Obsidian 和终端。</p>
+                <ul id="route-actions"></ul>
+                <div class="route-check" id="route-check"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft-band" id="practice" aria-labelledby="practice-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">选择题练习</p>
+            <h2 id="practice-title">先练判断，再动手配置</h2>
+            <p>这些题不是考试，是帮你减少“照着做但不知道为什么”的焦虑。</p>
+          </div>
+
+          <div class="quiz-shell">
+            <div class="quiz-card">
+              <p class="quiz-progress" id="quiz-progress">题目 1 / 6</p>
+              <h3 id="quiz-question"></h3>
+              <div class="quiz-options" id="quiz-options"></div>
+              <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+              <div class="quiz-actions">
+                <button class="button ghost" type="button" id="quiz-prev">上一题</button>
+                <button class="button primary" type="button" id="quiz-next">下一题</button>
+              </div>
+            </div>
+            <figure class="quiz-visual">
+              <img src="./assets/illustrations/concept-07.png" alt="排错路径手绘图" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="checklist-title">
+        <div class="section-inner">
+          <div class="section-heading compact">
+            <p class="eyebrow">操作清单</p>
+            <h2 id="checklist-title">做到一项，勾掉一项</h2>
+          </div>
+          <div class="checklist-grid" id="checklist"></div>
+          <div class="progress-wrap" aria-label="完成进度">
+            <div class="progress-bar">
+              <span id="progress-fill"></span>
+            </div>
+            <p id="progress-text">0 / 12 已完成</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section ink-band" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">原文截图</p>
+            <h2 id="screenshots-title">关键界面长什么样</h2>
+            <p>这里保留源教材截图，帮助你把文字步骤对应到真实界面。</p>
+          </div>
+          <div class="screenshot-viewer">
+            <figure>
+              <img id="shot-image" src="./assets/screenshots/claudian-dual-model-01.jpg" alt="Claudian 配置教程截图" />
+              <figcaption id="shot-caption">整体工作台结构</figcaption>
+            </figure>
+            <div class="shot-controls" id="shot-controls"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="codex" aria-labelledby="codex-title">
+        <div class="section-inner two-column">
+          <figure class="codex-figure">
+            <img src="./assets/illustrations/concept-08.png" alt="两种使用方式手绘图" />
+          </figure>
+          <div>
+            <p class="eyebrow">两种使用方式</p>
+            <h2 id="codex-title">自己照着做，或者把项目交给 Codex</h2>
+            <p>
+              如果你想自己学，就从上面的路线和练习开始。如果你想让 Codex 陪你操作，可以把下面这段话复制给 Codex，让它只读检查你的本机状态，并一步一步提醒你下一步。
+            </p>
+            <div class="copy-box">
+              <pre id="codex-prompt">请你根据这个 GitHub 项目帮我配置 Claudian 双模型工作台。先只读检查，不要修改文件，不要提交/上传/删除。请先确认：Node.js、npm、Obsidian、BRAT、Claudian、Claude Code CLI、Codex CLI、登录状态、CLI 路径、Claudian provider 开关。每一步都告诉我：为什么做、具体命令、成功标志、失败怎么排查。涉及 API Key、auth.json、token 时必须脱敏，不要输出密钥值。</pre>
+              <button class="button primary" type="button" id="copy-prompt">复制给 Codex</button>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>基于 Obsidian 教材《Claudian 双模型工作台配置实战指南》整理。图片资产已放入本仓库，适合 GitHub Pages 静态发布。</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
